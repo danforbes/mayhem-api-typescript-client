@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "get-all-endpoints-for-owner": "deno run -A --unsafely-ignore-certificate-errors --env-file scripts/get-all-endpoints-for-owner.ts",
+    "test": "deno test -A --unsafely-ignore-certificate-errors --env-file"
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1",
+    "@std/path": "jsr:@std/path@1"
+  }
+}

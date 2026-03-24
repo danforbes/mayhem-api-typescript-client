@@ -1,6 +1,6 @@
 // https://app.mayhem.security/-/api-docs
 
-import type { APIVersion, ProjectList, TargetList } from "./types/index.ts";
+import type { APIVersion, ProjectList, TargetList, UserList } from "./types/index.ts";
 
 export class MayhemClient {
   private baseUrl: string;
@@ -77,5 +77,33 @@ export class MayhemClient {
     }
 
     return targets;
+  }
+
+  async getUsers(): Promise<UserList> {
+    let more = true;
+    let page = 0;
+    const users: Required<UserList> = { count: 0, users: [] };
+    while (more) {
+      const res = await fetch(
+        `${this.baseUrl}/api/v2/user?page=${page}`,
+        {
+          headers: {
+            "X-Mayhem-Token": `token ${this.token}`,
+          },
+        },
+      );
+
+      const userPage = await res.json() as UserList;
+      if (!userPage.users || userPage.users.length === 0) {
+        more = false;
+        continue;
+      }
+
+      ++page;
+      users.count += userPage.users.length;
+      users.users.push(...userPage.users);
+    }
+
+    return users;
   }
 }

@@ -1,5 +1,6 @@
 {
   "tasks": {
+    "get-users": "deno run -A --unsafely-ignore-certificate-errors --env-file scripts/get-users.ts",
     "get-all-endpoints-for-owner": "deno run -A --unsafely-ignore-certificate-errors --env-file scripts/get-all-endpoints-for-owner.ts",
     "test": "deno test -A --unsafely-ignore-certificate-errors --env-file"
   },
